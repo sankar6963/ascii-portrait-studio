@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>ASCII Portrait Studio</title>
+<style>
+:root{--bg:#090b12;--panel:#121725;--panel2:#171e2e;--line:#293248;--text:#f4f5fb;--muted:#9ba6bd;--pink:#ff6eaa;--cyan:#8de7e0;--gold:#ffd48a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#22213b 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#2a1930 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+header{max-width:1180px;margin:auto;padding:28px 22px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff6eaa,#8d82ff);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 28px #ff6eaa33}
+h1{font-size:clamp(21px,4vw,30px);margin:0;letter-spacing:-.7px}.sub{color:var(--muted);font-size:13px;margin-top:4px}.pill{font-size:11px;color:#ffd2e4;border:1px solid #70415b;background:#3b2033;padding:7px 11px;border-radius:99px;white-space:nowrap}
+main{max-width:1180px;margin:auto;padding:0 22px 42px}.intro{margin:8px 0 20px;color:#c1c8d7;font-size:14px;line-height:1.6}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:linear-gradient(180deg,#151c2b,#101622);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 18px 55px #0003}
+.panel h2{font-size:14px;margin:0 0 14px;letter-spacing:.2px}.upload{border:1px dashed #59647e;border-radius:14px;padding:22px 14px;text-align:center;background:#0d1320;cursor:pointer;transition:.2s}.upload:hover,.upload.drag{border-color:var(--pink);background:#201727}.upload .upicon{font-size:30px}.upload strong{display:block;margin:8px 0 4px;font-size:14px}.upload small{color:var(--muted);font-size:11px}
+input[type=file]{display:none}.fileline{font-size:11px;color:var(--cyan);margin-top:10px;overflow-wrap:anywhere}
+.control{margin-top:17px}.control label{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#d7dbea;margin-bottom:8px}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--pink)}select{width:100%;background:#0c1220;color:var(--text);border:1px solid #303b53;border-radius:9px;padding:10px;font:inherit;font-size:12px}
+.toggle{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:12px;color:#d7dbea}.toggle input{accent-color:var(--pink);width:17px;height:17px}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.btn{border:1px solid #39445d;background:#202a3d;color:white;padding:10px 13px;border-radius:10px;font-weight:650;font-size:12px;cursor:pointer}.btn.primary{border:0;background:linear-gradient(100deg,#ff6eaa,#9b83ff);color:#170e1b;flex:1}.btn:disabled{opacity:.4;cursor:not-allowed}.btn:hover:not(:disabled){filter:brightness(1.12)}
+.stage{min-height:530px;display:flex;flex-direction:column}.stagehead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.stagehead h2{margin:0}.status{font-size:11px;color:var(--cyan)}
+.canvaswrap{position:relative;flex:1;min-height:440px;display:grid;place-items:center;overflow:hidden;border-radius:14px;border:1px solid #29334a;background:radial-gradient(ellipse at center,#1a2030,#080b12 75%);padding:14px}
+#art{display:block;max-width:100%;max-height:650px;width:auto;height:auto;object-fit:contain;position:relative;z-index:1}
+.placeholder{text-align:center;color:var(--muted);max-width:280px;line-height:1.6;font-size:13px}.placeholder .big{font-size:42px;margin-bottom:8px}
+.heartlayer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}.heart{position:absolute;bottom:-30px;color:#ff78ae;opacity:0;animation:floatUp var(--dur) linear forwards;text-shadow:0 0 12px #ff6eaa88}@keyframes floatUp{0%{transform:translateY(0) rotate(0) scale(.7);opacity:0}12%{opacity:.55}85%{opacity:.32}100%{transform:translateY(-560px) rotate(35deg) scale(1.15);opacity:0}}
+.progress{height:4px;background:#283047;border-radius:99px;overflow:hidden;margin-top:13px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--pink),#9c8cff);transition:width .08s linear}
+.hint{font-size:11px;color:var(--muted);line-height:1.55;margin-top:12px}.foot{color:#7f8aa2;font-size:11px;text-align:center;margin:20px 0 0}
+@media(max-width:820px){header{padding:20px 15px 14px}.pill{display:none}main{padding:0 14px 28px}.layout{grid-template-columns:1fr}.stage{min-height:430px}.canvaswrap{min-height:350px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><h1>ASCII Portrait Studio</h1><div class="sub">Turn a photograph into living character art</div></div></div><div class="pill">♡ made to create something lovely</div></header>
+<main>
+<p class="intro">Upload a photo and watch it transform, character by character, into an ASCII portrait. Add a little sparkle with floating hearts, tune the details, then save your creation.</p>
+<div class="layout">
+<section class="panel">
+<h2>01 / YOUR PHOTO</h2>
+<label class="upload" id="dropzone" for="photo"><div class="upicon">↥</div><strong>Choose or drop a photo</strong><small>JPG, PNG or WEBP · processed on this device</small></label>
+<input id="photo" type="file" accept="image/png,image/jpeg,image/webp">
+<div class="fileline" id="filename">No photo selected</div>
+<div class="control"><label for="density">Detail / character density <output id="densityVal">85</output></label><input id="density" type="range" min="35" max="150" value="85"></div>
+<div class="control"><label for="brightness">Brightness <output id="brightnessVal">0</output></label><input id="brightness" type="range" min="-80" max="80" value="0"></div>
+<div class="control"><label for="contrast">Contrast <output id="contrastVal">25</output></label><input id="contrast" type="range" min="-50" max="100" value="25"></div>
+<div class="control"><label for="chars">Character style</label><select id="chars">
+<option value=" .:-=+*#%@">Classic · .:-=+*#%@</option>
+<option value=" .'`^\",:;Il!i~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$">Detailed · mixed characters</option>
+<option value=" ░▒▓█">Block shades · ░▒▓█</option>
+<option value=" LOVE♡♥">Love · LOVE♡♥</option>
+<option value=" 0123456789">Numbers · 0123456789</option>
+</select></div>
+<div class="control"><label for="palette">Color mode</label><select id="palette"><option value="mono">Monochrome glow</option><option value="original">Original photo colors</option><option value="pink">Rose / pink</option><option value="mint">Mint / teal</option></select></div>
+<div class="control"><label for="speed">Reveal speed <output id="speedVal">Normal</output></label><input id="speed" type="range" min="1" max="5" value="3"></div>
+<div class="toggle"><label for="hearts">Floating hearts</label><input id="hearts" type="checkbox" checked></div>
+<div class="toggle"><label for="soundless">Soft sparkle animation</label><input id="sparkles" type="checkbox" checked></div>
+<div class="btnrow"><button class="btn primary" id="generate" disabled>✧ Generate portrait</button><button class="btn" id="replay" disabled>↻ Replay</button></div>
+<div class="btnrow"><button class="btn" id="pause" disabled>Ⅱ Pause</button><button class="btn" id="downloadTxt" disabled>↓ TXT</button><button class="btn" id="downloadPng" disabled>↓ PNG</button></div>
+<p class="hint">Tip: A front-facing, well-lit photo usually gives the clearest portrait. Increase detail for a larger, denser text portrait.</p>
+</section>
+<section class="panel stage">
+<div class="stagehead"><h2>02 / YOUR ASCII PORTRAIT</h2><span class="status" id="status">Waiting for a photo</span></div>
+<div class="canvaswrap" id="canvaswrap"><div class="placeholder" id="placeholder"><div class="big">♡</div><strong>Your portrait will appear here</strong><br>Choose a photo, adjust the style, and press Generate.</div><canvas id="art" hidden></canvas><div class="heartlayer" id="heartlayer"></div></div>
+<div class="progress"><div id="bar"></div></div>
+<div class="foot">Your photo stays in your browser. Nothing is uploaded to a server.</div>
+</section>
+</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const photo=$('photo'), canvas=$('art'), ctx=canvas.getContext('2d'), drop=$('dropzone');
+let image=null, rows=[], fullText='', raf=0, paused=false, progress=0, heartTimer=null, sparkleTimer=null, lastColors=[];
+const controls=['density','brightness','contrast','speed'];
+controls.forEach(id=>$(id).addEventListener('input',()=>{$(id+'Val').textContent=id==='speed'?['Slow','Gentle','Normal','Fast','Very fast'][+$(id).value-1]:$(id).value;}));
+photo.addEventListener('change',e=>loadFile(e.target.files[0]));
+function loadFile(file){if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)){alert('Please choose a JPG, PNG or WEBP image.');return}
+const url=URL.createObjectURL(file), img=new Image();img.onload=()=>{image=img;URL.revokeObjectURL(url);$('filename').textContent=file.name;$('generate').disabled=false;$('status').textContent='Photo ready';$('placeholder').hidden=false;canvas.hidden=true;cancelAnimationFrame(raf);stopEffects();};img.onerror=()=>alert('Could not open that image. Try another photo.');img.src=url;}
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+function makeRows(){
+ const density=+$('density').value, maxW=Math.min(180,Math.max(45,Math.round(density*1.25)));
+ const ratio=image.height/image.width, cols=maxW, lineCount=Math.max(24,Math.round(cols*ratio*.48));
+ const off=document.createElement('canvas');off.width=cols;off.height=lineCount;
+ const oc=off.getContext('2d',{willReadFrequently:true});oc.drawImage(image,0,0,cols,lineCount);
+ const data=oc.getImageData(0,0,cols,lineCount).data, chars=$('chars').value;
+ const bright=+$('brightness').value, contrast=+$('contrast').value, factor=(259*(contrast+255))/(255*(259-contrast));
+ rows=[];lastColors=[];
+ for(let y=0;y<lineCount;y++){let line=[];for(let x=0;x<cols;x++){let i=(y*cols+x)*4,r=data[i],g=data[i+1],b=data[i+2],a=data[i+3];if(a<10){r=g=b=0}
+ let lum=.2126*r+.7152*g+.0722*b;lum=Math.max(0,Math.min(255,factor*(lum-128)+128+bright));
+ // Reverse brightness mapping: darker pixels use denser characters.
+ let idx=Math.min(chars.length-1,Math.floor((255-lum)/256*chars.length));
+ line.push({ch:chars[idx],r,g,b,lum});}rows.push(line);}
+ fullText=rows.map(r=>r.map(p=>p.ch).join('')).join('\n');
+ canvas.width=cols*8;canvas.height=lineCount*12;canvas.style.width='min(100%, '+(cols*8)+'px)';canvas.style.height='auto';
+}
+function colorFor(p){let mode=$('palette').value;if(mode==='original')return `rgb(${p.r},${p.g},${p.b})`;if(mode==='pink')return `rgb(${Math.round(130+p.lum*.45)},${Math.round(45+p.lum*.35)},${Math.round(95+p.lum*.55)})`;if(mode==='mint')return `rgb(${Math.round(45+p.lum*.35)},${Math.round(130+p.lum*.45)},${Math.round(120+p.lum*.45)})`;return `rgb(${Math.round(120+p.lum*.5)},${Math.round(170+p.lum*.32)},${Math.round(205+p.lum*.2)})`;}
+function draw(count){ctx.fillStyle='#070a11';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.font='10px "Courier New",monospace';ctx.textBaseline='top';let drawn=0;
+ for(let y=0;y<rows.length;y++){for(let x=0;x<rows[y].length;x++){if(drawn++>=count)return;let p=rows[y][x];ctx.fillStyle=colorFor(p);ctx.fillText(p.ch,x*8,y*12);}}
+}
+function start(){if(!image)return;cancelAnimationFrame(raf);stopEffects();makeRows();canvas.hidden=false;$('placeholder').hidden=true;$('replay').disabled=false;$('pause').disabled=false;$('downloadTxt').disabled=false;$('downloadPng').disabled=false;progress=0;paused=false;$('pause').textContent='Ⅱ Pause';$('status').textContent='Revealing your portrait…';const total=rows.length*rows[0].length;draw(0);
+ const speed=[.45,.8,1.4,2.5,4.2][+$('speed').value-1];let last=0;
+ function frame(t){if(paused){raf=requestAnimationFrame(frame);return;}if(!last)last=t;let elapsed=t-last;last=t;progress=Math.min(total,progress+Math.max(1,Math.floor(elapsed*speed*total/5000)));draw(progress);$('bar').style.width=(progress/total*100)+'%';if(progress<total){raf=requestAnimationFrame(frame)}else{$('status').textContent='Portrait complete ♥';$('pause').disabled=true;startEffects();}}
+ raf=requestAnimationFrame(frame);
+}
+function startEffects(){if($('hearts').checked){heartTimer=setInterval(()=>{let h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];h.style.left=(Math.random()*95)+'%';h.style.fontSize=(12+Math.random()*15)+'px';h.style.setProperty('--dur',(5+Math.random()*4)+'s');$('heartlayer').appendChild(h);setTimeout(()=>h.remove(),9500)},850)}
+ if($('sparkles').checked){sparkleTimer=setInterval(()=>{if(canvas.hidden)return;let h=document.createElement('span');h.className='heart';h.textContent='✦';h.style.color='#ffe2a8';h.style.left=(Math.random()*95)+'%';h.style.fontSize='10px';h.style.setProperty('--dur','4s');$('heartlayer').appendChild(h);setTimeout(()=>h.remove(),4100)},1200)}}
+function stopEffects(){clearInterval(heartTimer);clearInterval(sparkleTimer);$('heartlayer').innerHTML='';}
+$('generate').addEventListener('click',start);$('replay').addEventListener('click',start);
+$('pause').addEventListener('click',()=>{paused=!paused;$('pause').textContent=paused?'▶ Resume':'Ⅱ Pause';$('status').textContent=paused?'Paused':'Revealing your portrait…';});
+$('downloadTxt').addEventListener('click',()=>{if(!fullText)return;download(new Blob([fullText],{type:'text/plain;charset=utf-8'}),'ascii-portrait.txt')});
+$('downloadPng').addEventListener('click',()=>{if(!fullText)return;const a=document.createElement('a');a.download='ascii-portrait.png';a.href=canvas.toDataURL('image/png');a.click()});
+function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+})();
+</script>
+</body>
+</html>
